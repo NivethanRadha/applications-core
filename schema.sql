@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS notes (
+  id INTEGER PRIMARY KEY,
+  text TEXT NOT NULL
+);
+
+INSERT INTO notes (id, text)
+VALUES (1, '')
+ON CONFLICT(id) DO NOTHING;
