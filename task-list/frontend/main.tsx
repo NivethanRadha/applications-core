@@ -1,6 +1,8 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 
+import "./tasks.css";
+
 type Task = {
   id: number;
   title: string;
@@ -76,30 +78,38 @@ function TaskList() {
   }
 
   return (
-    <>
-      {message && <p>{message}</p>}
-      <label htmlFor="task-title">Task title</label>
-      <input
-        id="task-title"
-        value={title}
-        onChange={(event) => setTitle(event.currentTarget.value)}
-      />
-      <button type="button" onClick={addTask}>
-        Add
-      </button>
-      <ul>
+    <main>
+      <h1>My tasks</h1>
+      <form onSubmit={(event) => {
+        event.preventDefault();
+        void addTask();
+      }}>
+        <label htmlFor="task-title">New task</label>
+        <div className="entry">
+          <input id="task-title" value={title} required
+            onChange={(event) => setTitle(event.currentTarget.value)} />
+          <button type="submit">Add task</button>
+        </div>
+      </form>
+
+      <output>{message}</output>
+      <ul aria-label="Tasks">
         {tasks.map((task) => (
           <li key={task.id}>
-            {task.title} — {task.completed === 1 ? "Complete" : "Open"}
-            {task.completed === 0 && (
-              <button type="button" onClick={() => completeTask(task.id)}>
+            <span className={task.completed ? "finished" : undefined}>{task.title}</span>
+            {task.completed ? (
+              <span className="status">✓ Complete</span>
+            ) : (
+              <button className="complete" type="button"
+                aria-label={`Mark ${task.title} complete`}
+                onClick={() => completeTask(task.id)}>
                 Mark complete
               </button>
             )}
           </li>
         ))}
       </ul>
-    </>
+    </main>
   );
 }
 
