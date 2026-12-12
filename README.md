@@ -4,7 +4,9 @@ This repository is for learning full-stack TypeScript by building small applicat
 
 The first app is a single-note editor. A React frontend built with Vite loads and saves the note through an Express REST API running on Node.js. SQLite stores the text so it can be reopened later.
 
-## Run locally
+Day 2 is a [task list](task-list/README.md) for adding, listing, and completing tasks.
+
+## Run the Day 1 note editor locally
 
 You’ll need Node.js 24, npm, and the SQLite command-line tool (`sqlite3`). Open two terminals in the repository root (the folder containing `server.ts`).
 
