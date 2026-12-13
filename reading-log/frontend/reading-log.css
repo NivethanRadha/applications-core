@@ -1,0 +1,45 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #292c29;
+  background: #f8f6f0;
+  --rule: #cec9bc;
+  --ink-green: #264c43;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 56rem; margin: auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 1.25rem 0 1.75rem;
+  border-top: 4px solid var(--ink-green);
+  border-bottom: 1px solid var(--rule);
+}
+h1, h2, dd { font-family: Georgia, serif; font-weight: 400; margin: 0; }
+h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); letter-spacing: -.05em; line-height: 1.1; }
+h2 { font-size: 1.65rem; margin-bottom: 1rem; }
+dl { display: flex; gap: 1.5rem; margin: 0; }
+dt, th, label { font-size: .85rem; font-weight: 600; }
+dd { font-size: 2rem; color: var(--ink-green); font-variant-numeric: tabular-nums; }
+section { margin-top: 2rem; }
+.entry-panel { background: #fffef9; border: 1px solid var(--rule); border-radius: .6rem; padding: clamp(1rem, 3vw, 1.7rem); }
+form { display: grid; grid-template-columns: minmax(0, 1fr) 7rem auto; gap: .85rem; align-items: end; }
+label { display: grid; gap: .4rem; }
+input, button { font: inherit; font-size: 1rem; border-radius: .35rem; min-height: 2.8rem; }
+input { width: 100%; padding: .5rem .65rem; border: 1px solid #96998e; background: white; }
+button { padding: .5rem 1rem; background: var(--ink-green); color: white; border: 0; cursor: pointer; }
+button:hover { background: #19382f; }
+:focus-visible { outline: 3px solid #326da0; outline-offset: 3px; }
+[role="alert"] { color: #872e24; margin-bottom: 0; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .85rem .25rem; text-align: left; border-bottom: 1px solid var(--rule); }
+th { color: #575d54; }
+td:first-child { overflow-wrap: anywhere; }
+th:last-child, td:last-child { white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 38rem) {
+  form { grid-template-columns: 1fr; }
+  header { align-items: flex-start; flex-direction: column; }
+}
