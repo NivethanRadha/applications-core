@@ -97,27 +97,44 @@ function ReadLog() {
         <h1>My reading log</h1>
         {summary && (
           <dl aria-label="Reading totals">
-            <div><dt>Sessions</dt><dd>{summary.sessions}</dd></div>
-            <div><dt>Pages read</dt><dd>{summary.total_pages}</dd></div>
+            <div>
+              <dt>Sessions</dt>
+              <dd>{summary.sessions}</dd>
+            </div>
+            <div>
+              <dt>Pages read</dt>
+              <dd>{summary.total_pages}</dd>
+            </div>
           </dl>
         )}
       </header>
 
       <section className="entry-panel" aria-labelledby="entry-heading">
         <h2 id="entry-heading">Log a session</h2>
-        <form onSubmit={(event) => {
-          event.preventDefault();
-          void addReadingEntry();
-        }}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            void addReadingEntry();
+          }}
+        >
           <label>
             Book title
-            <input required value={bookTitle}
-              onChange={(event) => setBookTitle(event.currentTarget.value)} />
+            <input
+              required
+              value={bookTitle}
+              onChange={(event) => setBookTitle(event.currentTarget.value)}
+            />
           </label>
           <label>
             Pages read
-            <input required type="number" min={1} step={1} value={pagesRead}
-              onChange={(event) => setPagesRead(event.currentTarget.value)} />
+            <input
+              required
+              type="number"
+              min={1}
+              step={1}
+              value={pagesRead}
+              onChange={(event) => setPagesRead(event.currentTarget.value)}
+            />
           </label>
           <button type="submit">Save session</button>
         </form>
@@ -126,13 +143,23 @@ function ReadLog() {
 
       <section aria-labelledby="history-heading">
         <h2 id="history-heading">Reading history</h2>
-        {summary && readingEntries.length === 0 && <p>Your saved sessions will appear here.</p>}
+        {summary && readingEntries.length === 0 && (
+          <p>Your saved sessions will appear here.</p>
+        )}
         {readingEntries.length > 0 && (
           <table aria-labelledby="history-heading">
-            <thead><tr><th scope="col">Book title</th><th scope="col">Pages read</th></tr></thead>
+            <thead>
+              <tr>
+                <th scope="col">Book title</th>
+                <th scope="col">Pages read</th>
+              </tr>
+            </thead>
             <tbody>
               {readingEntries.map((entry) => (
-                <tr key={entry.id}><td>{entry.book_title}</td><td>{entry.pages_read}</td></tr>
+                <tr key={entry.id}>
+                  <td>{entry.book_title}</td>
+                  <td>{entry.pages_read}</td>
+                </tr>
               ))}
             </tbody>
           </table>
