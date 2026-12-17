@@ -1,5 +1,5 @@
-/tasks.db
-/tasks.db-*
+/expenses.db
+/expenses.db-*
 /frontend/node_modules/
 /frontend/dist/
 .DS_Store
