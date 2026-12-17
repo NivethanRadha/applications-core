@@ -1,6 +1,8 @@
 import * as React from "react";
 import { createRoot } from "react-dom/client";
 
+import "./bookmarks.css";
+
 type BookmarkEntry = {
   id: number;
   title: string;
@@ -65,72 +67,67 @@ function BookmarksFinder() {
   }
   return (
     <main>
-      <div>
-        <h1>Bookmarks Finder</h1>
-        <section>
-          <h2>Add Bookmark</h2>
+      <h1>Bookmark finder</h1>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void bookMarkEntry(title, link);
+        }}
+      >
+        <label>
+          Title
           <input
-            type="text"
-            placeholder="Title"
+            required
+            placeholder="React documentation"
             value={title}
-            onChange={(e) => setTitle(e.target.value)}
+            onChange={(event) => setTitle(event.target.value)}
           />
+        </label>
+        <label>
+          Website URL
           <input
-            type="text"
-            placeholder="Link"
+            required
+            type="url"
+            placeholder="https://react.dev"
             value={link}
-            onChange={(e) => setLink(e.target.value)}
+            onChange={(event) => setLink(event.target.value)}
           />
-          <button
-            onClick={async () => {
-              void bookMarkEntry(title, link);
-            }}
-          >
-            Add Bookmark
+        </label>
+        <button type="submit">Add bookmark</button>
+      </form>
+      {error && <p role="alert">{error}</p>}
+
+      <section aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved bookmarks</h2>
+        <div className="search">
+          <input
+            aria-label="Search bookmarks by title"
+            placeholder="Search by title…"
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+          <button disabled={!searchTerm} onClick={() => setSearchTerm("")}>
+            Clear
           </button>
-        </section>
-      </div>
-      <div>
-        <h2>Search Bookmarks</h2>
-        <input
-          type="text"
-          placeholder="Search bookmarks by title..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-        <button onClick={() => setSearchTerm("")}>Clear</button>
-      </div>
-      <div>
-        {loading && <p>Loading...</p>}
-        {bookmarks.length > 0 && (
-          <table>
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>URL</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bookmarks.map((bookmark) => (
-                <tr key={bookmark.id}>
-                  <td>{bookmark.title}</td>
-                  <td>
-                    <a
-                      href={bookmark.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {bookmark.link}
-                    </a>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        </div>
+        {loading && <p role="status">Searching…</p>}
+        <ul>
+          {bookmarks.map((bookmark) => (
+            <li key={bookmark.id}>
+              <a href={bookmark.link} target="_blank" rel="noopener noreferrer">
+                <span>
+                  <strong>{bookmark.title}</strong>
+                  <small>{bookmark.link}</small>
+                </span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {!loading && !bookmarks.length && !error && (
+          <p>{searchTerm ? "No bookmarks found." : "Add a bookmark to get started."}</p>
         )}
-        {bookmarks.length === 0 && !error && <p>No bookmarks found.</p>}
-        {error && <p>{error}</p>}
-      </div>
+      </section>
     </main>
   );
 }
