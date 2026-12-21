@@ -2,6 +2,8 @@
 
 Save a website with a title and URL, then find it by typing part of its title. Follow the code in [React](frontend/main.tsx), [Express](server.ts), and the [SQLite schema](schema.sql).
 
+![Bookmark finder with search and three saved developer resources](preview.png)
+
 ## What I learned
 
 ### How typing “hub” finds GitHub

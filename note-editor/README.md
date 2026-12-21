@@ -2,6 +2,8 @@
 
 Edit a single note, save it, and reload the page to retrieve it. React calls an Express API on port 3000, and SQLite stores the text.
 
+![Note editor with a saved weekend plan and character count](preview.png)
+
 ## Run locally
 
 You’ll need Node.js 24, npm, and the SQLite command-line tool (`sqlite3`). Start both terminals in the repository root. The root npm package provides Express for both apps.

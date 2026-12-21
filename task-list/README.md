@@ -2,6 +2,8 @@
 
 Add a task, list saved tasks, and mark one complete by its ID. React calls an Express API on port 3001, and SQLite keeps the tasks between sessions.
 
+![Task list with one completed task and two open tasks](preview.png)
+
 ## Run locally
 
 Use Node.js 24, npm, and the SQLite CLI. Start both terminals in the repository root.
