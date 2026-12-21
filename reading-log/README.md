@@ -2,6 +2,8 @@
 
 Record a book title and the number of pages read in each session. SQLite calculates the session count with `COUNT(*)` and the page total with `SUM(pages_read)`.
 
+![Reading log with three sessions totaling 54 pages](preview.png)
+
 ## Run locally
 
 Use Node.js 24, npm, and the SQLite CLI. Start both terminals in the repository root.

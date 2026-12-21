@@ -2,6 +2,8 @@
 
 This was my first app with all four CRUD operations. I used one React form to add and edit expenses, then refreshed the list and total after each change.
 
+![Expense tracker with three expenses totaling €51.50](preview.png)
+
 ## What I learned
 
 ### How one form handles two operations
