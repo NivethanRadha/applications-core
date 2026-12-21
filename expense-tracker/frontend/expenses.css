@@ -1,0 +1,58 @@
+:root {
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: #172f32;
+  background: #f3f6f5;
+  --green: #086656;
+  --border: #d7e1df;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box; }
+body, h1, h2, ul { margin: 0; }
+main { max-width: 62rem; margin: auto; padding: clamp(2rem, 6vw, 5rem) 1.25rem; }
+header, .actions { display: flex; align-items: center; gap: .75rem; }
+header { justify-content: space-between; flex-wrap: wrap; margin-bottom: 1.5rem; }
+h1 { font-size: clamp(2rem, 5vw, 2.85rem); letter-spacing: -.05em; }
+.total { text-align: right; color: var(--green); }
+.total strong { display: block; font-size: 2rem; line-height: 1.2; letter-spacing: -.04em; }
+form, ul {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 4px 12px #16463405;
+}
+form { display: flex; gap: .8rem; align-items: end; padding: 1.25rem; }
+label { flex: 2; min-width: 0; font-size: .88rem; font-weight: 600; }
+label:first-child { flex: 3; }
+input, button { font: inherit; border-radius: .5rem; min-height: 2.8rem; }
+input { width: 100%; margin-top: .35rem; padding: .6rem; border: 1px solid #9cadab; font: 1rem system-ui; }
+button { border: 0; background: transparent; color: var(--green); font-weight: 600; cursor: pointer; padding: 0 .45rem; }
+button:hover { background: #edf5f2; }
+.primary { background: var(--green); color: white; padding: 0 1.2rem; }
+.primary:hover { background: #06483d; }
+.delete, output { color: #a33832; }
+output:not(:empty) { display: block; margin-top: 1rem; }
+:focus-visible { outline: 3px solid #4386bc; outline-offset: 2px; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .85rem; }
+h2 span, small { color: #54696a; font-weight: 400; }
+ul { padding: 0; overflow: hidden; }
+ul:empty { display: none; }
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 2rem;
+  padding: .95rem 1.25rem;
+  overflow-wrap: anywhere;
+}
+li + li { border-top: 1px solid var(--border); }
+li.editing { background: #e4f4ed; box-shadow: inset 4px 0 var(--green); }
+small { display: block; font-size: .9rem; }
+@media (max-width: 50rem) {
+  form { display: grid; grid-template-columns: 1fr; }
+  label:first-child { flex: none; }
+}
+@media (max-width: 36rem) {
+  .total { text-align: left; }
+  li { grid-template-columns: 1fr auto; gap: .3rem; padding: 1rem; }
+  .actions { grid-column: 1 / -1; justify-self: end; }
+}

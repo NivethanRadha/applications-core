@@ -13,8 +13,14 @@ const updateExpense = db.prepare(
 );
 const removeExpense = db.prepare("DELETE FROM expenses WHERE id = ?");
 
+const getSummary = db.prepare(
+  "SELECT COUNT(*) as categories, SUM(amount) as total from expenses ",
+);
+
 app.get("/api/expense", (req, res) => {
-  return res.json(listExpense.all());
+  const list_expense = listExpense.all();
+  const summary = getSummary.get();
+  return res.json({ list_expense, summary });
 });
 
 app.use(express.json());
